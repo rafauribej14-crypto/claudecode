@@ -11,6 +11,7 @@ Catálogo web de insumos de panadería de EPA Bakery y Gold Mills. El emprendedo
 | `supabase/esquema.sql` | Base de datos: clientes, pedidos y funciones seguras |
 | `supabase/02_historial_y_entrada.sql` | El celular como dato madre, entrada con solo el celular e historial de compras |
 | `supabase/03_zonas_y_localidades.sql` | Zonas de entrega, localidades de Panamá y vistas para programar la ruta |
+| `supabase/04_pin_de_ubicacion.sql` | Pin de ubicación: punto exacto de entrega en clientes y pedidos, con enlace a Google Maps |
 | `netlify.toml` | Publicación en Netlify, sin compilación |
 
 ## Memoria de clientes
@@ -51,3 +52,12 @@ La página pública no puede leer las tablas. Solo puede usar tres funciones: `i
 - La zona y el día salen de la tabla `localidades` → `zonas`. Para cambiar un día: **Table Editor → zonas → dias**. Para mover un corregimiento de zona: **Table Editor → localidades → zona**.
 - Cada pedido guarda la zona, el día y la localidad del momento.
 - Vistas para programar: `v_pedidos_por_zona` (pedidos por día y zona), `v_clientes` (clientes con su zona) y `v_pedidos` (con zona, día y localidad).
+
+## Pin de ubicación
+
+- Al crear la cuenta, el cliente marca en el mapa su punto de entrega: toca el mapa, arrastra el pin o usa **Usar mi ubicación actual**. Es obligatorio cuando el mapa carga; si el mapa no carga, la cuenta se crea igual y el asesor pide la ubicación por WhatsApp.
+- Al elegir la localidad, el mapa se acerca a esa zona.
+- En **Mis compras → Cambiar** el cliente puede mover su pin. Los clientes antiguos ven "Falta marcar tu punto en el mapa" y el botón **Marcar mi punto**.
+- El mensaje de WhatsApp lleva el enlace de Google Maps del punto y ya no pide la ubicación.
+- En Supabase: `v_clientes` y `v_pedidos` traen la columna `mapa` con el enlace listo para abrir. Cada pedido guarda el punto del momento.
+- Mapa: Leaflet 1.9.4 con OpenStreetMap, sin llave ni costo.

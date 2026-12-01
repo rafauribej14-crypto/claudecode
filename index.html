@@ -301,7 +301,27 @@ details.preview[open] summary::after{content:"–"}
 .zona-card .z-loc{font-size:12.5px;color:var(--gris);margin-top:2px}
 .zona-card .z-btn{font-size:12.5px;font-weight:800;color:var(--naranja-osc);text-decoration:underline;flex:none}
 .zona-card .campo{margin-top:12px}
+.zona-card .zona-chip b{display:inline;font-family:inherit;font-size:inherit;margin:0;color:inherit}
 .zona-card .btn-pri{margin-top:12px;height:48px;font-size:15px}
+/* Mapa: pin de entrega */
+.mapa-box{position:relative;margin-top:2px;border:1.5px solid var(--linea);border-radius:16px;overflow:hidden;background:var(--crema-osc)}
+.mapa{height:240px;width:100%;z-index:0}
+.mapa-box.err-borde{border-color:var(--alerta)}
+.mapa-ayuda{position:absolute;left:52px;right:10px;top:10px;z-index:500;pointer-events:none;background:rgba(58,34,20,.86);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:7px 10px;text-align:center}
+.mapa-box.con-pin .mapa-ayuda{display:none}
+.mapa-acc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.btn-gps{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:var(--r-pill);background:var(--naranja-tinte);border:1.5px solid var(--naranja-suave);color:var(--naranja-osc);font-weight:800;font-size:13px}
+.btn-gps svg{width:16px;height:16px}
+.btn-gps[disabled]{opacity:.6}
+.mapa-estado{font-size:12px;color:var(--gris);font-weight:700}
+.mapa-estado.ok{color:var(--verde-osc)}
+.mapa-estado a{color:var(--naranja-osc);text-decoration:underline}
+.mapa-off{padding:16px;font-size:13px;color:var(--gris);text-align:center}
+.pin-epa{background:none;border:0}
+.pin-epa svg{width:34px;height:44px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.z-pin{font-size:12.5px;margin-top:4px;font-weight:800;color:var(--verde-osc)}
+.z-pin a{color:var(--naranja-osc);text-decoration:underline}
+.z-pin.falta{color:var(--naranja-osc)}
 .entrega{margin-top:14px;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;background:#E6F5EC;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--cafe);line-height:1.35}
 .entrega .ic{width:30px;height:30px;border-radius:50%;background:var(--blanco);color:var(--verde-osc);display:grid;place-items:center}
 .entrega .ic svg{width:16px;height:16px}
@@ -477,9 +497,15 @@ details.preview[open] summary::after{content:"–"}
           <input id="r-barrio" maxlength="120" autocomplete="address-line1" placeholder="Ej. Barrio Colón, frente al parque">
           <div class="err" id="r-barrio-err" hidden>Escribe tu sector para que tu asesor sepa dónde estás.</div>
         </div>
+        <div class="campo" id="r-mapa-campo">
+          <label id="r-mapa-label">Marca en el mapa dónde recibes tus pedidos</label>
+          <div class="mapa-box" id="r-mapa-box"><div class="mapa" id="r-mapa" role="application" aria-labelledby="r-mapa-label"></div><div class="mapa-ayuda">Toca el mapa en tu negocio o casa · puedes arrastrar el pin</div></div>
+          <div class="mapa-acc"><button type="button" class="btn-gps" data-gps="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Usar mi ubicación actual</button><span class="mapa-estado" id="r-mapa-estado"></span></div>
+          <div class="err" id="r-mapa-err" hidden>Marca en el mapa el punto donde recibes tus pedidos.</div>
+        </div>
         <div class="nota" id="r-nota">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-          <span>Tu ubicación exacta la compartes por WhatsApp con tu primer pedido.<small>Así tu asesor llega directo a tu puerta el día de tu ruta.</small></span>
+          <span>Con tu pin, tu asesor llega directo a tu puerta.<small>Te atendemos el día de ruta de tu zona, sin costo de envío.</small></span>
         </div>
         <div class="err-gral" id="r-err" hidden></div>
         <button class="btn-pri" type="submit" id="r-btn">Crear mi cuenta</button>
@@ -573,7 +599,7 @@ details.preview[open] summary::after{content:"–"}
           <ol class="pasos">
             <li><div><b>Arma tu pedido</b><span>Elige productos con los botones + y −.</span></div></li>
             <li><div><b>Envíalo por WhatsApp</b><span>Le llega directo a tu asesor de ruta.</span></div></li>
-            <li><div><b>Recíbelo en tu día de ruta</b><span>Compartes tu ubicación y te lo llevamos sin costo.</span></div></li>
+            <li><div><b>Recíbelo en tu día de ruta</b><span>Te lo llevamos al punto que marcaste en el mapa, sin costo.</span></div></li>
           </ol>
         </div>
       </div>
@@ -643,7 +669,7 @@ details.preview[open] summary::after{content:"–"}
       <div id="ped-ok" class="ok-envio" hidden>
         <div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h2>Tu pedido está listo en WhatsApp</h2>
-        <p>Toca <b>Enviar</b> en WhatsApp y comparte tu ubicación de entrega en el mismo chat. Tu asesor te confirma el día de entrega.</p>
+        <p id="ok-txt">Toca <b>Enviar</b> en WhatsApp y comparte tu ubicación de entrega en el mismo chat. Tu asesor te confirma el día de entrega.</p>
         <div class="ok-resumen" id="ok-resumen"></div>
         <div id="ok-entrega"></div>
         <a class="btn-wa" id="btn-wa-otra" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>¿No se abrió? Abrir WhatsApp otra vez</a>
@@ -678,7 +704,7 @@ details.preview[open] summary::after{content:"–"}
         <div class="entrega" id="p-entrega" hidden></div>
         <div class="nota">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-          <span>Al enviar, comparte tu ubicación por WhatsApp para la entrega.</span>
+          <span id="p-nota-txt">Al enviar, comparte tu ubicación por WhatsApp para la entrega.</span>
         </div>
         <div class="total">
           <div><small>Total del pedido</small><strong class="num" id="total">$0.00</strong></div>
@@ -738,6 +764,98 @@ async function rpc(fn,args,keep){
   if(!r.ok){const er=new Error((d&&d.message)||("HTTP "+r.status)); er.code=d&&d.message; throw er;}
   return d;
 }
+/* Si la base todavía no tiene la versión con pin, se reintenta sin las coordenadas */
+async function rpcPin(fn,args){
+  try{ return await rpc(fn,args); }
+  catch(err){ if(/function|PGRST202|schema cache/i.test(err.message||"")){ const a={...args}; delete a.p_lat; delete a.p_lng; return await rpc(fn,a); } throw err; }
+}
+
+/* ===== Mapa con pin de entrega (Leaflet + OpenStreetMap, sin llave) ===== */
+const PANAMA={lat:8.99,lng:-79.52};
+const enPanama=(la,ln)=>la>=7&&la<=9.8&&ln>=-83.2&&ln<=-77;
+const linkMapa=(la,ln)=>`https://maps.google.com/?q=${(+la).toFixed(6)},${(+ln).toFixed(6)}`;
+const MAPAS={}; let cargaLeaf=null;
+function cargarLeaflet(){
+  if(window.L) return Promise.resolve(window.L);
+  if(cargaLeaf) return cargaLeaf;
+  cargaLeaf=new Promise((ok,ko)=>{
+    const c=document.createElement("link"); c.rel="stylesheet"; c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    c.integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; c.crossOrigin=""; document.head.appendChild(c);
+    const j=document.createElement("script"); j.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    j.integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; j.crossOrigin="";
+    j.onload=()=>ok(window.L); j.onerror=()=>{cargaLeaf=null; ko(new Error("leaflet"));}; document.head.appendChild(j);
+  });
+  return cargaLeaf;
+}
+const PIN_SVG='<svg viewBox="0 0 34 44"><path d="M17 43s14-14.6 14-25.5A14 14 0 0 0 3 17.5C3 28.4 17 43 17 43z" fill="#C0631A" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17.5" r="5.5" fill="#fff"/></svg>';
+function pintarEstadoMapa(px){
+  const st=MAPAS[px], e=$("#"+px+"-mapa-estado"), box=$("#"+px+"-mapa-box"); if(!st||!e) return;
+  const hay=st.lat!=null;
+  box&&box.classList.toggle("con-pin",hay);
+  e.classList.toggle("ok",hay);
+  e.innerHTML = hay ? `Punto marcado · <a href="${linkMapa(st.lat,st.lng)}" target="_blank" rel="noopener">verlo en Google Maps</a>` : "";
+  if(hay){ const er=$("#"+px+"-mapa-err"); if(er) er.hidden=true; box&&box.classList.remove("err-borde"); }
+}
+async function montarMapa(px,punto){
+  const el=$("#"+px+"-mapa"); if(!el) return;
+  const prev=MAPAS[px];
+  if(prev&&prev.el===el){ setTimeout(()=>{ if(prev.map&&el.isConnected) prev.map.invalidateSize(); },60); return; }
+  if(prev&&prev.map){ try{prev.map.remove();}catch(_){} }
+  const st={el,map:null,marker:null,lat:null,lng:null,off:false}; MAPAS[px]=st;
+  let L;
+  try{ L=await cargarLeaflet(); }
+  catch(_){ st.off=true; el.innerHTML='<p class="mapa-off">No pudimos cargar el mapa. Tu asesor te pedirá la ubicación por WhatsApp.</p>'; const b=$("#"+px+"-mapa-box"); b&&b.classList.add("con-pin"); return; }
+  if(MAPAS[px]!==st) return;
+  const map=L.map(el,{zoomControl:true,attributionControl:true,zoomAnimation:false,markerZoomAnimation:false}).setView(punto?[punto.lat,punto.lng]:[PANAMA.lat,PANAMA.lng],punto?17:11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const icon=L.divIcon({className:"pin-epa",html:PIN_SVG,iconSize:[34,44],iconAnchor:[17,43]});
+  st.map=map;
+  st.poner=(la,ln,centrar)=>{
+    st.lat=Math.round(la*1e6)/1e6; st.lng=Math.round(ln*1e6)/1e6;
+    if(!st.marker){ st.marker=L.marker([la,ln],{draggable:true,icon,keyboard:true,title:"Punto de entrega"}).addTo(map);
+      st.marker.on("dragend",e=>{const q=e.target.getLatLng(); st.poner(q.lat,q.lng,false);}); }
+    else st.marker.setLatLng([la,ln]);
+    if(centrar) map.setView([la,ln],Math.max(map.getZoom(),17),{animate:false});
+    pintarEstadoMapa(px);
+  };
+  map.on("click",e=>st.poner(e.latlng.lat,e.latlng.lng,false));
+  if(punto) st.poner(punto.lat,punto.lng,false);
+  else { const s=$("#"+px+"-loc"); if(s&&s.value) centrarEnLocalidad(px,s.value); }
+  pintarEstadoMapa(px);
+  setTimeout(()=>{ if(MAPAS[px]===st&&el.isConnected) map.invalidateSize(); },120);
+}
+async function centrarEnLocalidad(px,locId){
+  const st=MAPAS[px], l=locPorId(locId); if(!st||!st.map||st.lat!=null||!l||l.id==="otra") return;
+  try{
+    const q=`${l.nombre}, ${l.distrito==="Panamá"?"Panamá":l.distrito}, Panamá`;
+    const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pa&accept-language=es&q=${encodeURIComponent(q)}`);
+    const d=await r.json();
+    if(d&&d[0]&&st.lat==null&&MAPAS[px]===st&&st.el.offsetParent) st.map.setView([+d[0].lat,+d[0].lon],14,{animate:false});
+  }catch(_){}
+}
+function usarGPS(px){
+  const st=MAPAS[px], e=$("#"+px+"-mapa-estado"), b=document.querySelector(`[data-gps="${px}"]`);
+  if(!navigator.geolocation){ e.textContent="Tu celular no comparte la ubicación. Marca el punto tocando el mapa."; return; }
+  b.disabled=true; e.classList.remove("ok"); e.textContent="Buscando tu ubicación…";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    b.disabled=false; const {latitude:la,longitude:ln}=pos.coords;
+    if(!enPanama(la,ln)){ e.textContent="Tu ubicación está fuera de Panamá. Marca el punto tocando el mapa."; return; }
+    if(!st||!st.poner){ montarMapa(px,{lat:la,lng:ln}); return; }
+    st.poner(la,ln,true);
+  },err=>{
+    b.disabled=false;
+    e.textContent = err.code===1 ? "No diste permiso de ubicación. Marca el punto tocando el mapa." : "No pudimos leer tu ubicación. Marca el punto tocando el mapa.";
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+function puntoDe(px){ const st=MAPAS[px]; return st&&st.lat!=null?{lat:st.lat,lng:st.lng}:null; }
+function validarMapa(px){
+  const st=MAPAS[px];
+  if(!st||st.off||st.lat!=null) return true;
+  if(!st.map) return true;                 // el mapa no terminó de cargar: no se bloquea
+  $("#"+px+"-mapa-err").hidden=false; const b=$("#"+px+"-mapa-box"); b&&b.classList.add("err-borde");
+  $("#"+px+"-mapa-campo")?.scrollIntoView({behavior:"smooth",block:"center"}); return false;
+}
+
 const CATS=[
   {k:"harinas",n:"Harinas",d:"Harinas Gold Mills y premezclas",img:320058},
   {k:"grasas",n:"Aceites y Grasas",d:"Margarinas, manteca y aceites",img:8790},
@@ -784,11 +902,12 @@ function zonaUsuario(){ if(!usuario) return null;
   return usuario.zona?{localidad_id:usuario.localidad_id||null,localidad:usuario.localidad||"",barrio:usuario.barrio||"",zona:usuario.zona,zona_nombre:usuario.zona_nombre,dias:usuario.dias}:null; }
 async function asegurarCuenta(){   // si la cuenta se creó sin conexión, se registra en la base antes de seguir
   if(!NUBE || !usuario?.sinSubir || usuario.token) return;
-  const r=await rpc("ingresar_cliente",{p_nombre:usuario.nombre,p_negocio:usuario.negocio||"",p_celular:usuario.celular,p_localidad:usuario.localidad_id||null,p_barrio:usuario.barrio||""});
+  const r=await rpcPin("ingresar_cliente",{p_nombre:usuario.nombre,p_negocio:usuario.negocio||"",p_celular:usuario.celular,p_localidad:usuario.localidad_id||null,p_barrio:usuario.barrio||"",p_lat:usuario.lat??null,p_lng:usuario.lng??null});
   const u={...usuario,...usuarioDesde(r)}; delete u.sinSubir; guardarUsuario(u);
 }
 function usuarioDesde(r){ const u={token:r.token||null,nombre:r.nombre,negocio:r.negocio||"",celular:r.celular};
-  ["localidad_id","localidad","barrio","zona","zona_nombre","dias"].forEach(k=>{ if(r[k]!=null) u[k]=r[k]; }); return u; }
+  ["localidad_id","localidad","barrio","zona","zona_nombre","dias"].forEach(k=>{ if(r[k]!=null) u[k]=r[k]; });
+  if(r.lat!=null&&r.lng!=null){ u.lat=+r.lat; u.lng=+r.lng; } return u; }
 function opcionesLoc(sel){
   const grupos=[["Ciudad de Panamá (distrito de Panamá)",l=>l.distrito==="Panamá"],["Otros distritos",l=>l.distrito!=="Panamá"&&l.id!=="otra"],["No está en la lista",l=>l.id==="otra"]];
   return `<option value="">Elige tu corregimiento o distrito</option>`+grupos.map(([g,f])=>{
@@ -934,7 +1053,9 @@ const MSG={
   pedido:   "\u{1F4E6} *PEDIDO*",                                    // 📦
   total:    "\u{1F4B0} *Total:* ",                                   // 💰
   envio:    "\u{1F69A} Envío sin costo",                             // 🚚
-  cierre:   "\u{1F4CC} Por favor, envía la ubicación donde se va a entregar el producto."  // 📌
+  ubicacion:"\u{1F5FA}\u{FE0F} *Ubicación:* ",                         // 🗺️
+  cierre:   "\u{1F4CC} Por favor, envía la ubicación donde se va a entregar el producto.",  // 📌
+  cierrePin:"\u{1F4CC} Entregar en el punto marcado en el mapa."  // 📌
 };
 // Lo que escribe el cliente se limpia de emojis propios para que el mensaje quede ordenado
 const limpiar=t=>String(t||"").replace(/[–—]/g,"-").replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}️‍]/gu,"").replace(/\s+/g," ").trim();
@@ -950,13 +1071,18 @@ function mensaje(){
     lineas.push(MSG.dia+(zp.zona==="PORASIGNAR"?"por confirmar":limpiar(zp.dias)));
     lineas.push(MSG.localidad+limpiar(zp.localidad)+(zp.barrio?" - "+limpiar(zp.barrio):""));
   }
+  const pinU = usuario&&usuario.lat!=null ? linkMapa(usuario.lat,usuario.lng) : null;
+  if(pinU) lineas.push(MSG.ubicacion+pinU);
   lineas.push("",MSG.pedido);
   l.forEach(({p,q},i)=>lineas.push(`${i+1}. ${q} x ${limpiar(p.n)} ${limpiar(p.p)} = ${p.$==null?"consultar precio":money(p.$*q)}`));
-  lineas.push("",MSG.total+money(total)+(consultar?" + productos por consultar":""),MSG.envio,"",MSG.cierre);
+  lineas.push("",MSG.total+money(total)+(consultar?" + productos por consultar":""),MSG.envio,"",pinU?MSG.cierrePin:MSG.cierre);
   return lineas.join("\n");
 }
 function renderPedido(){
   const {l,total,consultar}=totales();
+  const conPin=usuario&&usuario.lat!=null;
+  $("#p-nota-txt").textContent = conPin ? "Tu pedido va con el punto de entrega que marcaste en el mapa." : "Al enviar, comparte tu ubicación por WhatsApp para la entrega.";
+  $("#ok-txt").innerHTML = conPin ? "Toca <b>Enviar</b> en WhatsApp. Tu pedido ya lleva tu punto de entrega y tu asesor te confirma el día." : "Toca <b>Enviar</b> en WhatsApp y comparte tu ubicación de entrega en el mismo chat. Tu asesor te confirma el día de entrega.";
   if(l.length) pedOk=false;
   $("#ped-ok").hidden = !pedOk;
   $("#ped-eyebrow").textContent = pedOk ? "Pedido enviado" : "Revisa antes de enviar";
@@ -1131,7 +1257,8 @@ function setModo(m){
   $("#f-tit").textContent = nuevo ? "Cuéntanos de tu negocio" : "Hola de nuevo";
   $("#f-sub").textContent = nuevo ? "Te registras una sola vez. Desde ahí, tu celular es tu cuenta." : "Escribe tu número de celular y te mostramos tu cuenta y tus compras.";
   $("#r-nombre-campo").hidden = !nuevo; $("#r-negocio-campo").hidden = !nuevo; $("#r-nota").hidden = !nuevo;
-  $("#r-loc-campo").hidden = !nuevo; $("#r-barrio-campo").hidden = !nuevo;
+  $("#r-loc-campo").hidden = !nuevo; $("#r-barrio-campo").hidden = !nuevo; $("#r-mapa-campo").hidden = !nuevo;
+  if(nuevo) setTimeout(()=>montarMapa("r",null),30);
   $("#r-btn").textContent = nuevo ? "Crear mi cuenta" : "Entrar";
   $("#r-cambio").innerHTML = nuevo ? `¿Ya tienes cuenta? <button type="button" data-modo="entrar">Entra con tu celular</button>`
                                    : `¿Es tu primera vez? <button type="button" data-modo="nuevo">Crea tu cuenta</button>`;
@@ -1139,7 +1266,8 @@ function setModo(m){
 }
 function entrarCon(r,{nuevo}){
   const cambio = usuario?.celular && usuario.celular!==r.celular;
-  guardarUsuario(usuarioDesde(r));
+  const u=usuarioDesde(r); if(u.lat==null&&r.lat==null&&nuevo){ const pin=puntoDe("r"); if(pin){u.lat=pin.lat;u.lng=pin.lng;} }
+  guardarUsuario(u);
   if(cambio){ historial=[]; store.set("epa_historial",historial); }
   if(r.ultimo_pedido!==undefined) guardarUltimo(ultimoDesdeNube(r.ultimo_pedido));
   $("#p-nombre").value=""; $("#p-cel").value="";
@@ -1157,16 +1285,17 @@ $("#f-registro").addEventListener("submit",async e=>{
   $("#r-err").hidden=true;
   if(!okC||!okN) return;
   if(nuevo && !validarZona("r")) return;
-  const loc=$("#r-loc").value, barrio=$("#r-barrio").value.trim();
+  if(nuevo && !validarMapa("r")) return;
+  const loc=$("#r-loc").value, barrio=$("#r-barrio").value.trim(), pin=nuevo?puntoDe("r"):null;
   const local = ()=>{
-    if(nuevo){ entrarCon({nombre:nom,negocio:neg,celular:cel,...(zonaInfo(loc,barrio)||{})},{nuevo:true}); if(NUBE){ guardarUsuario({...usuario,sinSubir:true}); } return true; }
+    if(nuevo){ entrarCon({nombre:nom,negocio:neg,celular:cel,...(zonaInfo(loc,barrio)||{}),...(pin||{})},{nuevo:true}); if(NUBE){ guardarUsuario({...usuario,sinSubir:true}); } return true; }
     if(usuario?.celular===cel){ entrarCon(usuario,{nuevo:false}); return true; }
     return false;
   };
   if(!NUBE){ if(!local()){ $("#r-err").innerHTML="En este celular no hay una cuenta con ese número."; $("#r-err").hidden=false; } return; }
   const b=$("#r-btn"), txt=b.textContent; b.disabled=true; b.textContent= nuevo?"Creando tu cuenta…":"Entrando…";
   try{
-    const r = nuevo ? await rpc("ingresar_cliente",{p_nombre:nom,p_negocio:neg,p_celular:cel,p_localidad:loc,p_barrio:barrio})
+    const r = nuevo ? await rpcPin("ingresar_cliente",{p_nombre:nom,p_negocio:neg,p_celular:cel,p_localidad:loc,p_barrio:barrio,p_lat:pin?.lat??null,p_lng:pin?.lng??null})
                     : await rpc("entrar_cliente",{p_celular:cel});
     if(nuevo && !r.nuevo){ entrarCon(r,{nuevo:false}); toast(`Ese celular ya tenía cuenta, ${(r.nombre||"").split(" ")[0]}. Aquí están tus compras`); }
     else entrarCon(r,{nuevo});
@@ -1175,14 +1304,15 @@ $("#f-registro").addEventListener("submit",async e=>{
       $("#r-err").innerHTML=`No encontramos una cuenta con el ${fmtCel(cel)}.<button type="button" data-modo="nuevo">Crear mi cuenta con este número</button>`;
       $("#r-err").hidden=false; return;
     }
-    const m={celular_invalido:"Revisa el celular: deben ser 8 dígitos y empezar por 6.", nombre_invalido:"Escribe tu nombre y apellido.", localidad_invalida:"Vuelve a elegir dónde recibes tus pedidos."}[err.code];
+    const m={celular_invalido:"Revisa el celular: deben ser 8 dígitos y empezar por 6.", nombre_invalido:"Escribe tu nombre y apellido.", localidad_invalida:"Vuelve a elegir dónde recibes tus pedidos.", ubicacion_invalida:"Vuelve a marcar tu punto en el mapa: debe quedar dentro de Panamá."}[err.code];
     if(!m && !err.code && local()) return;      // sin conexión con la base
     $("#r-err").textContent = m || "No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.";
     $("#r-err").hidden=false;
   }finally{ b.disabled=false; b.textContent=txt; }
 });
 
-document.addEventListener("change",e=>{ const s=e.target.closest(".sel-loc"); if(s){ actualizarChip(s.dataset.px); if(s.dataset.px==="p") actualizarWA(); } });
+document.addEventListener("change",e=>{ const s=e.target.closest(".sel-loc"); if(s){ actualizarChip(s.dataset.px); if(s.dataset.px==="p") actualizarWA(); if(MAPAS[s.dataset.px]) centrarEnLocalidad(s.dataset.px,s.value); } });
+document.addEventListener("click",e=>{ const g=e.target.closest("[data-gps]"); if(g){ e.preventDefault(); usarGPS(g.dataset.gps); } });
 document.addEventListener("input",e=>{ if(e.target.id==="p-barrio") actualizarWA(); if(/-barrio$/.test(e.target.id)){ const px=e.target.id.split("-")[0]; $("#"+px+"-barrio-err").hidden=true; e.target.removeAttribute("aria-invalid"); } });
 document.addEventListener("submit",e=>{ if(e.target.id==="f-zona"){ e.preventDefault(); guardarZona(); } });
 function cerrarSesion(){
@@ -1218,30 +1348,36 @@ function tarjetaCompra(c,idx){
 }
 function tarjetaZona(){
   const zu=zonaUsuario(), abrir=editandoZona||!zu;
-  const info = zu ? `<div><small>Tu zona de entrega</small><b>${esc(zu.zona_nombre||"")}</b><div class="z-dia">${zu.zona==="PORASIGNAR"?"Tu asesor te confirma el día":"Te atendemos "+esc(losDias(zu.dias))}</div><div class="z-loc">${esc(zu.localidad)}${zu.barrio?" · "+esc(zu.barrio):""}</div></div>`
+  const info = zu ? `<div><small>Tu zona de entrega</small><b>${esc(zu.zona_nombre||"")}</b><div class="z-dia">${zu.zona==="PORASIGNAR"?"Tu asesor te confirma el día":"Te atendemos "+esc(losDias(zu.dias))}</div><div class="z-loc">${esc(zu.localidad)}${zu.barrio?" · "+esc(zu.barrio):""}</div>${usuario.lat!=null?`<div class="z-pin">Punto de entrega marcado · <a href="${linkMapa(usuario.lat,usuario.lng)}" target="_blank" rel="noopener">ver mapa</a></div>`:`<div class="z-pin falta">Falta marcar tu punto en el mapa</div>`}</div>`
                   : `<div><small>Falta un dato</small><b>Elige tu zona de entrega</b><div class="z-loc">Con ella tu asesor programa tus pedidos y sabes qué día te atendemos.</div></div>`;
-  return `<div class="zona-card${zu?"":" falta"}"><div class="z-cab">${info}${zu&&!abrir?`<button class="z-btn" data-zona-editar>Cambiar</button>`:""}</div>
+  return `<div class="zona-card${zu?"":" falta"}"><div class="z-cab">${info}${zu&&!abrir?`<button class="z-btn" data-zona-editar>${usuario.lat!=null?"Cambiar":"Marcar mi punto"}</button>`:""}</div>
     ${abrir?`<form id="f-zona" novalidate>
       <div class="campo"><label for="c-loc">¿Dónde recibes tus pedidos?</label><select id="c-loc" class="sel-loc" data-px="c">${opcionesLoc(usuario.localidad_id||"")}</select>
         <div class="zona-chip" id="c-loc-chip" hidden></div><div class="err" id="c-loc-err" hidden>Elige el corregimiento o distrito donde recibes tus pedidos.</div></div>
       <div class="campo"><label for="c-barrio" id="c-barrio-label">Barrio, calle o punto de referencia <span style="font-weight:600;color:var(--gris)">(opcional)</span></label>
         <input id="c-barrio" maxlength="120" value="${esc(usuario.barrio||"")}" placeholder="Ej. Villa Lucre, calle 5"><div class="err" id="c-barrio-err" hidden>Escribe tu sector para que tu asesor sepa dónde estás.</div></div>
+      <div class="campo" id="c-mapa-campo"><label id="c-mapa-label">Tu punto de entrega en el mapa</label>
+        <div class="mapa-box" id="c-mapa-box"><div class="mapa" id="c-mapa" role="application" aria-labelledby="c-mapa-label"></div><div class="mapa-ayuda">Toca el mapa en tu negocio o casa · puedes arrastrar el pin</div></div>
+        <div class="mapa-acc"><button type="button" class="btn-gps" data-gps="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Usar mi ubicación actual</button><span class="mapa-estado" id="c-mapa-estado"></span></div>
+        <div class="err" id="c-mapa-err" hidden>Marca en el mapa el punto donde recibes tus pedidos.</div></div>
       <div class="err-gral" id="c-err" hidden></div>
-      <button class="btn-pri" type="submit" id="c-btn">Guardar mi zona</button></form>`:""}</div>`;
+      <button class="btn-pri" type="submit" id="c-btn">Guardar zona y punto</button></form>`:""}</div>`;
 }
 async function guardarZona(){
   if(!validarZona("c")) return;
-  const loc=$("#c-loc").value, barrio=$("#c-barrio").value.trim(), b=$("#c-btn");
+  if(!validarMapa("c")) return;
+  const loc=$("#c-loc").value, barrio=$("#c-barrio").value.trim(), b=$("#c-btn"), pin=puntoDe("c");
   if(NUBE && usuario.token){
     b.disabled=true; b.textContent="Guardando…";
-    try{ const r=await rpc("actualizar_zona",{p_token:usuario.token,p_localidad:loc,p_barrio:barrio}); guardarUsuario({...usuario,...usuarioDesde(r)}); }
-    catch(err){ b.disabled=false; b.textContent="Guardar mi zona"; $("#c-err").textContent="No pudimos guardar tu zona. Revisa tu internet e inténtalo de nuevo."; $("#c-err").hidden=false; return; }
-  } else guardarUsuario({...usuario,...zonaInfo(loc,barrio)});
-  editandoZona=false; renderCompras(); toast("Listo: guardamos tu zona de entrega");
+    try{ const r=await rpcPin("actualizar_zona",{p_token:usuario.token,p_localidad:loc,p_barrio:barrio,p_lat:pin?.lat??null,p_lng:pin?.lng??null});
+      const u={...usuario,...usuarioDesde(r)}; if(pin&&r.lat==null){u.lat=pin.lat;u.lng=pin.lng;} guardarUsuario(u); }
+    catch(err){ b.disabled=false; b.textContent="Guardar zona y punto"; $("#c-err").textContent="No pudimos guardar tu zona. Revisa tu internet e inténtalo de nuevo."; $("#c-err").hidden=false; return; }
+  } else guardarUsuario({...usuario,...zonaInfo(loc,barrio),...(pin||{})});
+  editandoZona=false; renderCompras(); toast("Listo: guardamos tu zona y tu punto de entrega");
 }
 function pintarCompras(lista,aviso){
   comprasVista=lista;
-  const prev = $("#c-loc") ? {loc:$("#c-loc").value, barrio:$("#c-barrio").value} : null;   // conservar lo que el cliente está editando
+  const prev = $("#c-loc") ? {loc:$("#c-loc").value, barrio:$("#c-barrio").value, pin:puntoDe("c")} : null;   // conservar lo que el cliente está editando
   const tot=lista.filter(c=>c.estado!=="cancelado").reduce((a,c)=>a+(+c.total||0),0);
   $("#compras-cuerpo").innerHTML=`
     <div class="cuenta-card"><span class="cuenta-av">${esc((usuario.nombre||"?").trim().charAt(0).toUpperCase())}</span>
@@ -1253,7 +1389,8 @@ function pintarCompras(lista,aviso){
     ${lista.length?`<div class="compras">${lista.map(tarjetaCompra).join("")}</div>`:
       `<div class="vacio">Todavía no tienes pedidos.<br>Cuando envíes uno por WhatsApp, aparece aquí.</div>`}
     ${aviso?`<p class="aviso-hist">${aviso}</p>`:""}`;
-  if($("#c-loc")){ if(prev){ $("#c-loc").value=prev.loc; $("#c-barrio").value=prev.barrio; } actualizarChip("c"); }
+  if($("#c-loc")){ if(prev){ $("#c-loc").value=prev.loc; $("#c-barrio").value=prev.barrio; } actualizarChip("c");
+    const pin=prev?.pin || (usuario.lat!=null?{lat:usuario.lat,lng:usuario.lng}:null); montarMapa("c",pin); }
 }
 async function renderCompras(){
   if(!usuario?.celular){
